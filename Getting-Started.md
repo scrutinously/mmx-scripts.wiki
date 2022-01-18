@@ -27,6 +27,34 @@ To get the seed value from a wallet:
 ```
 mmx wallet get seed [-j index]
 ```
+## Plotting
+
+To get the farmer and pool keys for plotting:
+```
+mmx wallet keys [-j index]
+```
+
+The node needs to be running for this command to work. (`-j` to specify the index of a non-default wallet)
+
+Then use the latest version of my plotter with `-x 11337` argument: https://github.com/madMAx43v3r/chia-plotter \
+For windows: https://github.com/MMX-World/mmx-plotter/releases/tag/v0.0.1
+
+It will show the following output at the beginning to confirm the new plot format (from testnet3 onwards):
+```
+Network Port: 11337 [MMX] (unique)
+```
+The new plots will have a name starting with "plot-mmx-". Plots created before that version are only valid on testnet1/2.
+
+The minimum K size for mainnet will be k30, for testnets it is k26. The plots from testnet3 and onwards can be reused for mainnet later.
+However there will be a time limit for k30 and k31, ~3 years for k30 and ~6 years for k31, to prevent grinding attacks in the future.
+
+To add a plot directory add the path to `plot_dirs` array in `config/local/Harvester.json`, for example:
+```
+{
+	"plot_dirs": ["/mnt/drive1/plots/", "/mnt/drive2/plots/"]
+}
+```
+Directories are searched recursively by default. To disable recursive search you can set `recursive_search` to `false` in `Harvester.json`.
 ## Running a Node
 
 First perform the installation and setup steps.
