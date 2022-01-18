@@ -6,7 +6,7 @@ cd mmx-node
 source ./activate.sh
 ```
 
-The node needs to be running, see below how to start it.
+The node needs to be running, see [Getting Started](https://github.com/scrutinously/mmx-scripts/wiki/Getting-Started) for how to start it.
 
 To check your balance: `mmx wallet show`
 
